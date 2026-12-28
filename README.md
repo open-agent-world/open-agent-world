@@ -4,6 +4,10 @@
 
 [使用手册](COMPANION.md) · [自主生活与视觉](docs/house-day.md) · [锦鲤与雨景实测](docs/villa-qa/koi/README.md) · [来源声明](NOTICE) · [许可证](LICENSE)
 
+![夕阳下的木桥与伙伴莉莉娅](docs/screenshots/dusk-portrait.png)
+
+*本机实机截图 · 2560 × 1440。图中的莉莉娅模型需自行取得授权，公开版未包含该模型。*
+
 ![木桥与锦鲤](docs/villa-qa/koi/bridge.jpg)
 
 ## 本机启动
