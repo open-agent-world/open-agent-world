@@ -1,0 +1,117 @@
+.sh-touch-guide {
+  background: #ffdac50a;
+  border-radius: 16px;
+  border: 1px solid #ffe0d125;
+  padding: 0 12px;
+}
+.sh-touch-guide summary {
+  cursor: pointer;
+  list-style: none;
+  min-height: 46px;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.sh-touch-guide summary::-webkit-details-marker {
+  display: none;
+}
+.sh-touch-guide svg {
+  color: var(--peach);
+}
+.sh-touch-guide small {
+  margin-left: auto;
+}
+.sh-touch-guide[open] summary svg:last-child {
+  transform: rotate(90deg);
+}
+.sh-touch-guide[open] > :not(summary) {
+  margin-bottom: 12px;
+}
+.sh-touch-guide > button {
+  width: 100%;
+}
+.sh-subtitles[data-pass-taps='true'] .sh-caption {
+  pointer-events: none;
+}
+.sh-tap-fx {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  color: #ffbdac;
+  width: 1px;
+  height: 1px;
+  filter: drop-shadow(0 2px 5px #5c233977);
+  animation: sh-tap-fade 0.91s both;
+}
+.sh-tap-fx::before,
+.sh-tap-fx svg,
+.sh-tap-fx i {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+}
+.sh-tap-fx::before {
+  width: 38px;
+  height: 38px;
+  margin: -19px;
+  border-radius: 50%;
+  border: 1.6px solid #fff4d9;
+  animation: sh-tap-ring 0.55s ease-out both;
+}
+.sh-tap-fx svg {
+  margin: -10px;
+  stroke: #fff6eb;
+  animation: sh-tap-rise 0.91s ease-out both;
+}
+.sh-tap-fx i {
+  background: #ffe5a7;
+  height: 6px;
+  width: 6px;
+  border-radius: 50%;
+  margin: -15px 12px;
+  animation: sh-tap-rise 0.7s ease-out both;
+}
+.sh-tap-fx i:last-child {
+  background: #ffedeb;
+  margin: 4px -16px;
+  animation-duration: 0.56s;
+}
+@keyframes sh-tap-ring {
+  from {
+    transform: scale(0.4);
+  }
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+@keyframes sh-tap-rise {
+  from {
+    transform: scale(0.48);
+  }
+  to {
+    transform: translateY(-48px) scale(1.15);
+  }
+}
+@keyframes sh-tap-fade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  12%,
+  57% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sh-tap-fx::before,
+  .sh-tap-fx i {
+    display: none;
+  }
+  .sh-tap-fx svg {
+    animation: none;
+    margin: -30px -9px;
+  }
+}

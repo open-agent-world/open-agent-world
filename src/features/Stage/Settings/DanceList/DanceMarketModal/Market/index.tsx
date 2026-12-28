@@ -1,0 +1,58 @@
+import { SearchBar } from '@lobehub/ui';
+import classNames from 'classnames';
+import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Flexbox } from 'react-layout-kit';
+
+import { HEADER_HEIGHT } from '@/constants/token';
+
+import DanceCard from './Card';
+import DanceList from './List';
+import { useStyles } from './style';
+
+
+interface DanceProps {
+  className?: string;
+  style?: React.CSSProperties;
+}
+
+const Dance = (props: DanceProps) => {
+  const { style, className } = props;
+  const { styles } = useStyles();
+
+  const { t } = useTranslation('dance');
+  const [searchName, setSearchName] = useState<string>();
+
+  return (
+    <div className={classNames(className, styles.container)} style={style}>
+      <div className={styles.content}>
+        <Flexbox
+          justify={'space-between'}
+          horizontal
+          gap={8}
+          align={'center'}
+          style={{ height: HEADER_HEIGHT }}
+        >
+          <SearchBar
+            enableShortKey
+            onChange={(e) => {
+              setSearchName(e.target.value);
+            }}
+            placeholder={t('search')}
+            shortKey="f"
+            spotlight
+            type={'block'}
+            value={searchName}
+            style={{ flex: 1 }}
+          />
+
+        </Flexbox>
+
+        <DanceList filter={searchName} />
+      </div>
+      <DanceCard />
+    </div>
+  );
+};
+
+export default Dance;

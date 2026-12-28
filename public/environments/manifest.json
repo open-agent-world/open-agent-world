@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-23T07:49:09.913Z",
+  "source": {
+    "repo": "Undi95/Hanami",
+    "path": "environments/",
+    "note": "房间素材各自许可，见同目录 CREDITS.md；Hanami 的代码是 AGPL-3.0，未复制。"
+  },
+  "rooms": []
+}

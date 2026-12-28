@@ -1,0 +1,10 @@
+export const HEADER_HEIGHT = 64;
+export const SIDEBAR_WIDTH = 280;
+export const SIDEBAR_MAX_WIDTH = 400;
+export const CHAT_INFO_WIDTH = 360;
+export const CHAT_INFO_MAX_WIDTH = 420;
+export const LIST_GRID_WIDTH = 108;
+export const LIST_GRID_GAP = 4;
+export const LIST_GRID_HEIGHT = 108;
+export const INPUT_WIDTH_SM = 216;
+export const INPUT_WIDTH_MD = 328;

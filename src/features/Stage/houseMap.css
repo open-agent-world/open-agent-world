@@ -1,0 +1,190 @@
+.sh-panel .sh-house {
+  container-type: inline-size;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.sh-house .sh-map-guide,
+.sh-house .sh-map-guide strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sh-house .sh-map-guide {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.sh-map-guide strong {
+  color: #ffdbb3;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sh-panel .sh-house .sh-storey {
+  grid-template-columns: 28px minmax(0, 1fr);
+}
+
+.sh-house .sh-storey > strong {
+  text-align: center;
+  letter-spacing: 0;
+}
+
+.sh-house .sh-rooms {
+  position: relative;
+  grid-auto-rows: minmax(44px, auto);
+}
+
+/* Dim the whole plan so that the path never shows through a disabled label. */
+.sh-house .sh-rooms:has(button:disabled) {
+  opacity: 0.72;
+}
+
+.sh-house .sh-rooms button:disabled {
+  opacity: 1;
+}
+
+.sh-house [data-area='upper'] .sh-rooms {
+  grid-template-areas:
+    'bath bedroom study'
+    'balcony void study';
+}
+
+.sh-house [data-area='main'] .sh-rooms {
+  grid-template-areas:
+    'kitchen garden hall'
+    'kitchen lounge hall';
+}
+
+.sh-house .sh-map-void {
+  grid-area: void;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: #f7ddd3b8;
+  border: 1px dashed #ffdfce4a;
+  border-radius: 9px;
+  background: repeating-linear-gradient(135deg, #fff1df09 0 1px, transparent 1px 6px);
+}
+
+.sh-panel .sh-house .sh-rooms button[data-stop] {
+  flex-direction: row;
+  gap: 5px;
+  min-height: 44px;
+  min-width: 0;
+  padding: 4px;
+  line-height: 1.3;
+  background-color: #fff0e908;
+}
+
+.sh-panel
+  .sh-house
+  .sh-rooms
+  button:is([data-stop='kitchen'], [data-stop='hall'], [data-stop='study']) {
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sh-house [data-area='court'] .sh-rooms {
+  grid-template-columns: 34% 6% 34% 1fr;
+  grid-template-areas:
+    'maple . veranda .'
+    'pond . bridge .'
+    '. . pavilion .';
+  column-gap: 0;
+  padding-block: 6px;
+  background: linear-gradient(135deg, #40564b99, #2a3b3fec);
+  border-radius: 13px;
+  box-shadow: inset 0 0 0 1px #daf6c91a;
+}
+
+.sh-house .sh-courtyard {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.sh-panel .sh-house [data-area='court'] button[data-stop] {
+  margin-inline: 5px;
+  border-radius: 18px;
+  border-color: #d5efcb47;
+  background: #2a4140f5;
+  color: #efffe4;
+}
+
+.sh-house [data-stop='maple'] svg {
+  color: #ffb195;
+}
+
+.sh-house [data-stop='pond'] svg {
+  color: #ace9ef;
+}
+
+.sh-panel .sh-house .sh-rooms button[data-stop][aria-current] {
+  color: #ffe7c5;
+  background: linear-gradient(135deg, #945f50, #663e44);
+  border-color: #ffcf95cd;
+}
+
+.sh-house .sh-rooms button[aria-current]::after {
+  right: 5px;
+  top: 5px;
+}
+
+.sh-house .sh-doors .sh-row {
+  gap: 6px;
+}
+
+.sh-house .sh-doors .sh-row > span {
+  gap: 6px;
+  min-width: 0;
+}
+
+@media (hover: hover) {
+  .sh-panel .sh-house .sh-rooms button[data-stop]:not(:disabled):hover {
+    border-color: #ffe1bdac;
+    box-shadow: inset 0 0 0 30px #ffffff12;
+  }
+}
+
+@container (max-width: 305px) {
+  .sh-panel .sh-house .sh-rooms button[data-stop='balcony'],
+  .sh-panel .sh-house [data-area='court'] button[data-stop] {
+    flex-direction: column;
+    gap: 2px;
+    margin-inline: 2px;
+  }
+
+  .sh-house .sh-doors .sh-row button {
+    padding-inline: 7px;
+  }
+}
+
+@container (max-width: 245px) {
+  .sh-panel .sh-house .sh-storey {
+    grid-template-columns: 18px minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .sh-panel .sh-house .sh-rooms button[data-stop] {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 12px;
+    padding-inline: 1px;
+    margin-inline: 0;
+  }
+
+  .sh-panel .sh-house .sh-rooms button[data-stop='balcony'],
+  .sh-panel .sh-house .sh-map-void {
+    font-size: 11.5px;
+    padding-inline: 0;
+  }
+
+  .sh-house .sh-doors .sh-row button svg {
+    display: none;
+  }
+}

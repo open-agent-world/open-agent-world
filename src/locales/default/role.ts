@@ -1,0 +1,113 @@
+export default {
+  touch: {
+    femaleAction: {
+      headAction: {
+        happyA: '哇!最喜欢摸摸头!',
+        happyB: '感觉又充满了力量呢!',
+        happyC: '哇塞，这个摸摸头的感觉好神奇!',
+        happyD: '摸摸头让我开心一整天!',
+        angryA: '听说被摸头是会长不高的呢!',
+        angryB: '干嘛戳我呀？',
+      },
+      armAction: {
+        happyA: '啊，好喜欢呢~',
+        relaxedA: '主人的手好温暖啊~',
+        happyB: '哈哈，牵手让我感到快乐~',
+      },
+      legAction: {
+        surprisedA: '让我们保持纯洁的友谊不好吗？',
+        angryA: '喂，你是要作死吗?',
+        angryB: '主人的手又不听指挥了吗?',
+        angryC: '讨厌~会痒的啦~!',
+      },
+      chestAction: {
+        angryA: '不可以这样欺负我啦！快把手拿开！',
+        angryB: '幺幺零吗？这里有个变态一直在摸我！',
+        angryC: '再摸的话我可要报警了',
+        surprisedA: '干嘛戳我呀！还能不能愉快地聊天了!',
+      },
+      bellyAction: {
+        surprisedA: '是不小心碰到的吧...',
+        angryA: '干嘛动我呀，小心我咬你哦！',
+        relaxedA: '醒醒，我们之间没有结果的!',
+        angryB: '讨厌！我可要生气啦！',
+      },
+      buttocksAction: {
+        surprisedA: '啊!你在摸哪里?!',
+        angryA: '你这个变态!离我远点!',
+        embarrassedA: '呜...不要这样...',
+      },
+    },
+    maleAction: {
+      headAction: {
+        neutralA: '当然了，只有你有资格摸我的头',
+        neutralB: '我可不是什么普通人允许触碰的哦',
+        neutralC: '别担心，摸过我的头后，你的运气会大幅提升的',
+      },
+      armAction: {
+        neutralA: '别问我今天吃没吃鸡，先看看我的肱二头肌',
+        neutralB: '我的手臂可不是随便让人触碰的，你是个例外而已',
+        neutralC: '你很勇敢，敢触碰到传说中的麒麟臂',
+      },
+      legAction: {
+        neutralA: '别害怕，我的大力金刚腿不踢傻瓜',
+        neutralB: '让你碰到我的腿，是不是觉得你的生活完整了许多？',
+        angryA: '别靠近我，你这个腿控',
+      },
+      chestAction: {
+        neutralA: '这不过时我日常修炼成就的胸肌，没什么好惊讶的。',
+        blinkLeftA: '来，哥的胸肌给你靠!',
+      },
+      bellyAction: {
+        neutralA: '我的腹肌只是再修炼深藏不露的内力',
+        happyA: '别挠痒痒，小心我笑出腹肌',
+        neutralB: '看到我这团腹肌了吗？它们只是藏得比较深罢了',
+      },
+      buttocksAction: {
+        surprisedA: '嘿!注意你的手!',
+        angryA: '再碰我就揍你了!',
+      },
+    },
+    area: {
+      head: '头部',
+      chest: '上半身',
+      belly: '肚子',
+      arm: '手和手臂',
+      leg: '腿',
+      foot: '脚',
+      buttocks: '臀部',
+    },
+    touchActionList: '触摸{{touchArea}}时的反应列表',
+    touchArea: '触摸区域',
+    editAction: '编辑响应动作',
+    addAction: '添加响应动作',
+    inputDIYText: '请输入自定义文案',
+    inputActionText: '请输入响应文案',
+    inputActionEmotion: '请输入角色响应时的表情',
+    expression: {
+      natural: '自然',
+      happy: '开心',
+      angry: '生气',
+      sad: '伤心',
+      relaxed: '放松',
+      surprised: '惊讶',
+      blink: '眨眼',
+      blinkLeft: '眨左眼',
+      blinkRight: '眨右眼',
+    },
+    inputActionMotion: '请输入角色响应时的动作',
+    noTouchActions: "暂无自定义响应动作，您可以通过点击 '+' 按钮添加",
+  },
+  info: {
+    textLabel: '文案',
+    textDescription: '自定义响应文案',
+    emotionLabel: '表情与情绪',
+    emotionDescription: '选择响应时的情绪，会影响角色的表情变化',
+    motionLabel: '动作',
+    motionDescription: '选择响应时的动作，会影响角色的动作行为',
+  },
+  agent: {
+    female: '女性',
+    male: '男性',
+  },
+};

@@ -1,0 +1,27 @@
+Open Agent World
+Derived from Lobe Vidol (https://github.com/lobehub/lobe-vidol).
+Copyright © 2024 LobeHub.
+Upstream revision fa50051cfeafc8e7d5eef6717e68c6f165201d1e.
+
+The upstream Apache License, Version 2.0 is reproduced in LICENSE.
+The upstream README identifies Apache 2.0. Its historical package.json
+listed MIT. This project follows the bundled LICENSE and preserves the
+upstream copyright, history and individual source notices.
+
+Modified for Open Agent World. The application shell, settings, routes,
+asset handling and VRM stage have been reworked for a local companion.
+Additions include the house and garden, navigation, local dialogue,
+autonomous activities, vision integration and photo albums.
+
+Animation and environment material adapted from Undi95/Hanami
+(https://github.com/Undi95/Hanami). See public/vrma/NOTICE.md and
+public/environments/CREDITS.md for authors, licenses and modifications.
+See public/assets/villa-surfaces/SOURCES.md for Poly Haven textures.
+For avatars and dances, preserve the README, readme.txt and embedded
+metadata accompanying each item in public/assets/agents and
+public/assets/dances. The code license does not relicense these assets.
+Third-party packages and optional model weights retain their own terms.
+
+The MIT notice from the initial GitHub repository (461fb36) is preserved
+in LICENSES/open-agent-world-initial-MIT.txt. It does not replace the
+Apache 2.0 license of the application or third-party asset terms.
