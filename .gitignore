@@ -39,3 +39,7 @@ venv/
 /docs/villa-qa/*
 !/docs/villa-qa/koi/
 /docs/villa-qa/koi/first-run/
+paper/
+infra/sglang/sglang.env
+infra/sglang/omni.env
+infra/sglang/omni.launch.yaml

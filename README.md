@@ -32,15 +32,15 @@ npm run dev -- -H 127.0.0.1 -p 3134
 
 ## 代码结构
 
-| 路径 | 职责 |
-| --- | --- |
-| `src/app` | 小屋、触摸动作编辑、来源声明，以及对话、自主生活、相册接口 |
-| `src/features/Stage`、`src/features/CharacterViewer` | 小屋界面、资源工具和角色画布 |
-| `src/libs/environment`、`stageNav`、`vrmViewer` | 建筑、水景、导航、相机与角色渲染 |
-| `src/libs/dialogue`、`houseAgent`、`album` | 伙伴对话、日程决策、相册 |
-| `src/store`、`src/utils/storage.ts` | 本机状态、持久化与旧存档兼容 |
-| `scripts`、`scripts/house-agent` | 启动、模型准备、资源处理、场景验收和智能体运行时 |
-| `public` | 角色、舞蹈、动作及场景资源和各自的来源文件 |
+| 路径                                                     | 职责                                                       |
+| -------------------------------------------------------- | ---------------------------------------------------------- |
+| `src/app`                                              | 小屋、触摸动作编辑、来源声明，以及对话、自主生活、相册接口 |
+| `src/features/Stage`、`src/features/CharacterViewer` | 小屋界面、资源工具和角色画布                               |
+| `src/libs/environment`、`stageNav`、`vrmViewer`    | 建筑、水景、导航、相机与角色渲染                           |
+| `src/libs/dialogue`、`houseAgent`、`album`         | 伙伴对话、日程决策、相册                                   |
+| `src/store`、`src/utils/storage.ts`                  | 本机状态、持久化与旧存档兼容                               |
+| `scripts`、`scripts/house-agent`                     | 启动、模型准备、资源处理、场景验收和智能体运行时           |
+| `public`                                               | 角色、舞蹈、动作及场景资源和各自的来源文件                 |
 
 ## 检查与维护
 
