@@ -30,6 +30,23 @@ npm run dev -- -H 127.0.0.1 -p 3134
 
 本项目按本机单用户设计。请将服务绑定到回环地址。推理文件、个人配置、照片和构建缓存不应提交。
 
+## 离线推理启动（SGLang / sglang-omni）
+
+断网评测环境可用本地 SGLang 提供对话与智能体推理，可选 sglang-omni 提供 ASR / TTS / VAD。相关脚本与完整说明见 [`infra/sglang/README.md`](infra/sglang/README.md)。
+
+```bash
+cp infra/sglang/sglang.env.example infra/sglang/sglang.env   # 填模型路径与仓库 ID 等
+cp infra/sglang/omni.env.example infra/sglang/omni.env       # 可选：语音服务
+# 首次在有网环境下载模型（只下一次，之后复用本地权重）
+WORLD_OFFLINE=0 bash infra/sglang/start-offline.sh
+# 断网机器上启动：先预检 / 演练，再正式启动
+bash infra/sglang/start-offline.sh --check
+bash infra/sglang/start-offline.sh --dry-run
+bash infra/sglang/start-offline.sh
+```
+
+`start-offline.sh` 会预检依赖与本地权重（离线不下载）、注入 `COMPANION_BASE_URL` / `HOUSE_AGENT_*` 等应用环境变量、按需构建、启动 SGLang 与可选语音（`WORLD_VOICE=auto` 失败自动降级为文本）、启动生产版应用并等待就绪，Ctrl+C 时停止全部子进程。也可单独使用 `start-sglang.sh`、`start-omni.sh asr|tts|cascade`，以及契约冒烟测试 `smoke-test.mjs`、`smoke-speech.mjs`。环境变量示例见根目录 [`.env.example`](.env.example)。
+
 ## 代码结构
 
 | 路径                                                     | 职责                                                       |
@@ -40,6 +57,7 @@ npm run dev -- -H 127.0.0.1 -p 3134
 | `src/libs/dialogue`、`houseAgent`、`album`         | 伙伴对话、日程决策、相册                                   |
 | `src/store`、`src/utils/storage.ts`                  | 本机状态、持久化与旧存档兼容                               |
 | `scripts`、`scripts/house-agent`                     | 启动、模型准备、资源处理、场景验收和智能体运行时           |
+| `infra/sglang`                                       | 本地 SGLang / sglang-omni 推理、离线一键启动与冒烟测试     |
 | `public`                                               | 角色、舞蹈、动作及场景资源和各自的来源文件                 |
 
 ## 检查与维护
